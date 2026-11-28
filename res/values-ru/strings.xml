@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Meno · Часы</string>
+    <string name="ai_desc">Часы, дата, погода и заряд на стеклянной карточке в форме суперэллипса. Полностью сгенерирован ИИ.</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/root" android:background="@drawable/card_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@id/body" android:gravity="center" android:orientation="horizontal" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <FrameLayout android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <AnalogClock android:id="@id/analog" android:layout_width="fill_parent" android:layout_height="fill_parent" android:dial="@drawable/dial" android:hand_hour="@drawable/hand_hour" android:hand_minute="@drawable/hand_minute" android:hand_second="@drawable/hand_second_0" />
+        <AnalogClock android:id="@id/clock_1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:visibility="gone" android:dial="@drawable/dial" android:hand_hour="@drawable/hand_hour" android:hand_minute="@drawable/hand_minute" android:hand_second="@drawable/hand_second_1" />
+        <AnalogClock android:id="@id/clock_2" android:layout_width="fill_parent" android:layout_height="fill_parent" android:visibility="gone" android:dial="@drawable/dial" android:hand_hour="@drawable/hand_hour" android:hand_minute="@drawable/hand_minute" android:hand_second="@drawable/hand_second_2" />
+        <AnalogClock android:id="@id/clock_3" android:layout_width="fill_parent" android:layout_height="fill_parent" android:visibility="gone" android:dial="@drawable/dial" android:hand_hour="@drawable/hand_hour" android:hand_minute="@drawable/hand_minute" android:hand_second="@drawable/hand_second_3" />
+        <AnalogClock android:id="@id/clock_4" android:layout_width="fill_parent" android:layout_height="fill_parent" android:visibility="gone" android:dial="@drawable/dial" android:hand_hour="@drawable/hand_hour" android:hand_minute="@drawable/hand_minute" android:hand_second="@drawable/hand_second_4" />
+        <AnalogClock android:id="@id/clock_5" android:layout_width="fill_parent" android:layout_height="fill_parent" android:visibility="gone" android:dial="@drawable/dial" android:hand_hour="@drawable/hand_hour" android:hand_minute="@drawable/hand_minute" android:hand_second="@drawable/hand_second_5" />
+        <AnalogClock android:id="@id/clock_6" android:layout_width="fill_parent" android:layout_height="fill_parent" android:visibility="gone" android:dial="@drawable/dial" android:hand_hour="@drawable/hand_hour" android:hand_minute="@drawable/hand_minute" android:hand_second="@drawable/hand_second_6" />
+    </FrameLayout>
+    <LinearLayout android:id="@id/column" android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_marginLeft="8.0dip" android:layout_weight="1.1">
+        <LinearLayout android:id="@id/window" android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/inner_card" android:paddingLeft="14.0dip" android:paddingTop="6.0dip" android:paddingRight="14.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextClock android:textSize="38.0dip" android:textColor="#fff5f1e8" android:id="@id/time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-light" android:format12Hour="hh:mm" android:format24Hour="HH:mm" />
+            <TextView android:textSize="16.0dip" android:textColor="#fff5f1e8" android:id="@id/date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:text="…" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/row" android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+            <FrameLayout android:id="@id/weather_pill" android:background="@drawable/pill_bg" android:layout_width="0.0dip" android:layout_weight="1.0" android:layout_height="46.0dip">
+                <LinearLayout android:orientation="horizontal" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <ImageView android:id="@id/weather_icon" android:layout_width="26.0dip" android:layout_height="26.0dip" android:scaleType="fitCenter" />
+                    <TextView android:textColor="#fff5f1e8" android:id="@id/weather" android:textSize="16.0dip" android:maxLines="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="7.0dip" android:text="…" />
+                </LinearLayout>
+                <ImageView android:id="@id/refresh" android:layout_gravity="left|center_vertical" android:layout_width="24.0dip" android:layout_height="fill_parent" />
+            </FrameLayout>
+            <TextView android:textSize="15.0dip" android:textColor="#fff5f1e8" android:gravity="center" android:id="@id/ears" android:maxLines="1" android:background="@drawable/circle_bg" android:visibility="gone" android:layout_width="46.0dip" android:layout_height="46.0dip" android:layout_marginLeft="8.0dip" android:text="…" />
+            <TextView android:textSize="15.0dip" android:textColor="#fff5f1e8" android:gravity="center" android:id="@id/battery" android:maxLines="1" android:background="@drawable/circle_bg" android:layout_width="46.0dip" android:layout_height="46.0dip" android:layout_marginLeft="8.0dip" android:text="…" />
+        </LinearLayout>
+    </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

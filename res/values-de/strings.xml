@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Meno · Uhr</string>
+    <string name="ai_desc">Eine Glaskarte: Uhr, Datum, Wetter und Akku. Vollständig von KI erzeugt.</string>
+</resources>

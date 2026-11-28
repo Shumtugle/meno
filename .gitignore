@@ -1,10 +1,24 @@
-# signing key — never, under any circumstances
+# signing key and its password — never, under any circumstances
 *.keystore
 *.jks
 *.p12
 *.pem
-# build scratch
-*.tmp
+/key/
+password.txt
+*-key-*.txt
+
+# the platform library the build compiles against — not ours to ship
+/sdk/
+*.jar
+
+# private notes
+MENO_HANDOFF.md
+HANDOFF_MENO.md
+preview-render.py
+
+# build output
+/out/
 /build/
 /dist/
-src/build/
+*.tmp
+*.idsig

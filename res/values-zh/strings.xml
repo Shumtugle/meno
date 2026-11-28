@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Meno · 时钟</string>
+    <string name="ai_desc">玻璃卡片小部件：时钟、日期、天气和电量。完全由 AI 生成。</string>
+</resources>
