@@ -53,3 +53,4 @@ Off = Av
 Last sent: %s = Skickat: %s
 Nothing sent yet = Inget skickat än
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = Klocka: när det är påslaget i inställningarna skickas varje nytt väder också till klockappen på den här telefonen.
+No app on this phone takes the weather = Ingen app på den här telefonen tar emot vädret

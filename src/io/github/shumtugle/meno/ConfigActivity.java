@@ -59,9 +59,13 @@ public final class ConfigActivity extends Activity {
             return;
         }
         last.setVisibility(View.VISIBLE);
-        last.setText(said == null
+        String line = said == null
             ? Words.t(getString(R.string.cfg_watch_none))
-            : Words.t(getString(R.string.cfg_watch_last)).replace("%s", said));
+            : Words.t(getString(R.string.cfg_watch_last)).replace("%s", said);
+        if (said != null && Keep.of(this).getInt(Keep.WATCH_TOLD, 1) == 0) {
+            line += "\n" + Words.t(getString(R.string.cfg_watch_nobody));
+        }
+        last.setText(line);
     }
 
     public void onBg(View button) {

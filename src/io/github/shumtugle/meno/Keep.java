@@ -37,6 +37,8 @@ final class Keep {
     static final String WATCH_TIME = "watch_time";
     static final String WATCH_SAID = "watch_said";
     static final String WATCH_MARK = "watch_mark";
+    /** How many apps took the last weather by name; none means nothing on the phone listens. */
+    static final String WATCH_TOLD = "watch_told";
 
     /** Whether the owner has been asked, once, to let the weather know the place. */
     static final String ASKED_PLACE = "asked_place";

@@ -53,3 +53,4 @@ Off = آف
 Last sent: %s = آخری بار بھیجا: %s
 Nothing sent yet = ابھی کچھ نہیں بھیجا گیا
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = گھڑی: ترتیبات میں آن کرنے پر ہر تازہ موسم اس فون پر گھڑی کی ایپ کو بھی دیا جاتا ہے۔
+No app on this phone takes the weather = اس فون پر کوئی ایپ موسم وصول نہیں کرتی

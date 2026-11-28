@@ -53,3 +53,4 @@ Off = Өшірулі
 Last sent: %s = Жіберілді: %s
 Nothing sent yet = Әлі ештеңе жіберілмеді
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = Сағат: баптауларда қосылса, әр жаңа ауа райы осы телефондағы сағат қолданбасына да беріледі.
+No app on this phone takes the weather = Бұл телефонда ауа райын қабылдайтын қолданба жоқ

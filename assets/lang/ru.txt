@@ -53,3 +53,4 @@ Off = Выкл.
 Last sent: %s = Отправлено: %s
 Nothing sent yet = Ещё ничего не отправлено
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = Часы: если включить в настройках, каждая свежая погода передаётся ещё и приложению часов на этом телефоне.
+No app on this phone takes the weather = На этом телефоне нет приложения, которое принимает погоду

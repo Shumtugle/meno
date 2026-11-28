@@ -8,7 +8,7 @@ Every part of this project — graphics, layout, code, packaging, signing — wa
 
 Up to 1.9.12 the app lived as hand-written **smali** bytecode. 2.0.0 is the same card with a new body: the widget on your home screen looks and behaves as before, and updates over the old one without being removed.
 
-**Package:** `io.github.shumtugle.meno` · **Version:** 2.5.0
+**Package:** `io.github.shumtugle.meno` · **Version:** 2.5.1
 
 ## What it shows
 - **Analog clock** — the hands are moved by Android itself, so the widget costs no battery; the dial and hands are vectors, drawn sharp at any size
@@ -20,7 +20,7 @@ Up to 1.9.12 the app lived as hand-written **smali** bytecode. 2.0.0 is the same
 ## Weather for the watch
 Off by default. Turned on in Settings, every fresh weather the card receives is also handed, in a broadcast, to the watch companion app on the phone — the kind that takes weather from other apps and carries it to the watch: today, the next days, the coming 24 hours, wind, humidity, pressure, sunrise and sunset.
 
-Such apps count warmth in whole kelvins and subtract 273 before the watch sees it. Meno rounds to whole degrees first and adds 273 after, so frost stays frost: −5.6 °C goes out as 267 K and arrives as −6. The settings screen shows what the watch was last told — time, degrees and kelvins. The same weather is not sent twice within half an hour unless it changed or was asked for.
+Such apps count warmth in whole kelvins and subtract 273 before the watch sees it. Meno rounds to whole degrees first and adds 273 after, so frost stays frost: −5.6 °C goes out as 267 K and arrives as −6. The settings screen shows what the watch was last told — time, degrees and kelvins. The same weather is not sent twice within half an hour unless it changed or was asked for. The receiver lives in the companion app's manifest, so the broadcast is addressed to it by name: every app on the phone that answers to the weather action is found and told on its own (since 2.5.1; 2.5.0 sent it unaddressed, and Android does not hand such a broadcast to a manifest receiver). If none is found, the settings say so.
 
 ## Touch
 - **Weather pill** — a hidden tap zone at its left edge asks for fresh weather at once; the rest of the pill opens a web weather search
@@ -74,7 +74,7 @@ res/                         layouts, vector dial and hands, picker previews, wi
 Needs `aapt`, `javac`, `dx` (`dalvik-exchange`), `zipalign`, `apksigner` and an `android-33.jar` platform.
 
 ```bash
-KEYSTORE=your.keystore KSPASS=… SDK=path/to/android-33.jar sh build.sh meno-2.5.0
+KEYSTORE=your.keystore KSPASS=… SDK=path/to/android-33.jar sh build.sh meno-2.5.1
 ```
 
 The APK lands in `out/`. `resources.arsc` is stored uncompressed, as Android 11+ requires.

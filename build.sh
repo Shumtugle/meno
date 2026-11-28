@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 SDK=${SDK:-$HOME/sdk/android-33.jar}
-NAME=${1:-meno-2.5.0}
+NAME=${1:-meno-2.5.1}
 OUT=$PWD/out
 rm -rf build "$OUT"; mkdir -p build/classes build/gen "$OUT"
 

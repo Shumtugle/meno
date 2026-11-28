@@ -53,3 +53,4 @@ Off = Pois
 Last sent: %s = Lähetetty: %s
 Nothing sent yet = Mitään ei ole vielä lähetetty
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = Kello: kun asetus on päällä, jokainen tuore sää välitetään myös tämän puhelimen kellosovellukselle.
+No app on this phone takes the weather = Tässä puhelimessa ei ole sovellusta, joka ottaa sään vastaan

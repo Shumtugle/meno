@@ -53,3 +53,4 @@ Off = Вимк.
 Last sent: %s = Надіслано: %s
 Nothing sent yet = Ще нічого не надіслано
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = Годинник: якщо увімкнути в налаштуваннях, кожна свіжа погода передається ще й застосунку годинника на цьому телефоні.
+No app on this phone takes the weather = На цьому телефоні немає застосунку, що приймає погоду

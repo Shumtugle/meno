@@ -53,3 +53,4 @@ Off = כבוי
 Last sent: %s = נשלח לאחרונה: %s
 Nothing sent yet = עדיין לא נשלח דבר
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = שעון: כשהאפשרות מופעלת בהגדרות, כל מזג אוויר חדש נמסר גם לאפליקציית השעון בטלפון הזה.
+No app on this phone takes the weather = אין בטלפון הזה אפליקציה שמקבלת את מזג האוויר

@@ -32,6 +32,7 @@
     <string name="cfg_off">Off</string>
     <string name="cfg_watch_last">Last sent: %s</string>
     <string name="cfg_watch_none">Nothing sent yet</string>
+    <string name="cfg_watch_nobody">No app on this phone takes the weather</string>
     <string name="lang_file">Language from a file</string>
     <string name="lang_template">Save a template</string>
 </resources>

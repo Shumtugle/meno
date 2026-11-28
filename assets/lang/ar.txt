@@ -53,3 +53,4 @@ Off = إيقاف
 Last sent: %s = آخر إرسال: %s
 Nothing sent yet = لم يُرسل شيء بعد
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = الساعة: عند تفعيلها في الإعدادات، يُسلَّم كل طقس جديد أيضًا إلى تطبيق الساعة على هذا الهاتف.
+No app on this phone takes the weather = لا يوجد تطبيق على هذا الهاتف يستقبل الطقس

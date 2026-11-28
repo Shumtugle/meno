@@ -53,3 +53,4 @@ Off = Desactivado
 Last sent: %s = Último envío: %s
 Nothing sent yet = Aún no se ha enviado nada
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = Reloj: si se activa en los ajustes, cada nuevo parte del tiempo también se entrega a la app del reloj en este teléfono.
+No app on this phone takes the weather = Ninguna app de este teléfono recibe el tiempo

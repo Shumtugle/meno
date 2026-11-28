@@ -56,3 +56,4 @@ Off =
 Last sent: %s = 
 Nothing sent yet = 
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = 
+No app on this phone takes the weather = 

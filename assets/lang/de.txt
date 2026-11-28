@@ -53,3 +53,4 @@ Off = Aus
 Last sent: %s = Zuletzt gesendet: %s
 Nothing sent yet = Noch nichts gesendet
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = Uhr: wenn in den Einstellungen eingeschaltet, geht jedes neue Wetter auch an die Uhren-App auf diesem Telefon.
+No app on this phone takes the weather = Keine App auf diesem Telefon nimmt das Wetter an

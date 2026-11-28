@@ -1,7 +1,9 @@
 package io.github.shumtugle.meno;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ResolveInfo;
 import android.content.SharedPreferences;
 import android.location.Address;
 import android.location.Geocoder;
@@ -17,7 +19,10 @@ import java.util.Locale;
 /**
  * The weather handed on to the watch. Turned on in the settings, every
  * fresh weather the card receives is also told, in a broadcast, to the
- * companion app on this phone that carries weather to a watch. That app
+ * companion app on this phone that carries weather to a watch. The
+ * receiver sits in that app's manifest, and the system hands such a
+ * receiver only a broadcast addressed to it by name: so every app that
+ * answers to the action is found first and told on its own. That app
  * counts warmth in whole kelvins and takes off 273 before the watch sees
  * it, so the warmth is rounded to whole degrees first and 273 added after:
  * minus six stays minus six on the wrist, and minus 5.6 becomes minus six,
@@ -68,9 +73,7 @@ final class Wrist {
             JSONObject out = build(said, latitude, longitude, place(context, latitude, longitude),
                 System.currentTimeMillis() / 1000L);
 
-            context.sendBroadcast(new Intent(ACTION)
-                .addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
-                .putExtra(EXTRA, out.toString()));
+            int told = send(context, out.toString());
 
             String clock = DateFormat.getTimeInstance(DateFormat.SHORT, Words.locale(context)).format(new Date());
             keep.edit()
@@ -131,6 +134,32 @@ final class Wrist {
         }
 
         return out;
+    }
+
+    /**
+     * The weather sent by name to every app that takes it; how many were
+     * found is returned. When none is found, it goes out unaddressed once,
+     * for a receiver registered while its app runs.
+     */
+    private static int send(Context context, String json) {
+        List<ResolveInfo> takers = context.getPackageManager().queryBroadcastReceivers(new Intent(ACTION), 0);
+        int told = 0;
+        if (takers != null) {
+            for (ResolveInfo one : takers) {
+                if (one.activityInfo == null) {
+                    continue;
+                }
+                context.sendBroadcast(new Intent(ACTION)
+                    .setComponent(new ComponentName(one.activityInfo.packageName, one.activityInfo.name))
+                    .addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
+                    .putExtra(EXTRA, json));
+                told++;
+            }
+        }
+        if (told == 0) {
+            context.sendBroadcast(new Intent(ACTION).putExtra(EXTRA, json));
+        }
+        return told;
     }
 
     /** Degrees, rounded to whole ones, as the whole kelvins the receiving side expects. */

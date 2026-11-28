@@ -53,3 +53,4 @@ Off = 关
 Last sent: %s = 上次发送：%s
 Nothing sent yet = 尚未发送
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = 手表：在设置中开启后，每次新的天气也会交给本机上的手表应用。
+No app on this phone takes the weather = 本机上没有接收天气的应用

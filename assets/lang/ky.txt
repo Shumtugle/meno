@@ -53,3 +53,4 @@ Off = Өчүк
 Last sent: %s = Жөнөтүлдү: %s
 Nothing sent yet = Азырынча эч нерсе жөнөтүлгөн жок
 Watch: when turned on in settings, each fresh weather is also handed to the watch app on this phone. = Саат: жөндөөлөрдө күйгүзүлсө, ар бир жаңы аба ырайы ушул телефондогу саат колдонмосуна да берилет.
+No app on this phone takes the weather = Бул телефондо аба ырайын кабыл алган колдонмо жок
