@@ -2,10 +2,14 @@ package io.github.shumtugle.meno;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.location.LocationManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.TextView;
 
@@ -23,13 +27,23 @@ import java.util.Map;
  * settings, and the languages — the ones that come inside, one brought
  * from a file, and the English template to make one from. On the first
  * visit it asks, once, whether the weather may know the place and
- * whether the card may hear headphones.
+ * whether the card may hear headphones; a tap on the card's dash brings
+ * the owner here to be asked for the place again. While it is on screen
+ * the place is looked for and kept.
  */
 public final class AboutActivity extends Activity {
 
     private static final int BRING = 1;
     private static final int GIVE = 2;
     private static final int PLACE = 3;
+    private static final int PLACE_AGAIN = 4;
+
+    /** Set when the card's dash was tapped: the owner wants the weather, so the place is asked for again. */
+    static final String ASK_PLACE = "ask_place";
+
+    private Place place;
+    /** Whether the system may already be refusing to show the question at all. */
+    private boolean silenced;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -43,7 +57,40 @@ public final class AboutActivity extends Activity {
         } catch (PackageManager.NameNotFoundException never) {
             version.setText("");
         }
-        askPlace();
+        place = new Place(this);
+        if (saved != null) {
+            silenced = saved.getBoolean("silenced");
+        } else if (getIntent().getBooleanExtra(ASK_PLACE, false)) {
+            askPlaceAgain();
+        } else {
+            askPlace();
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.getBooleanExtra(ASK_PLACE, false)) {
+            askPlaceAgain();
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putBoolean("silenced", silenced);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        place.look();
+    }
+
+    @Override
+    protected void onPause() {
+        place.rest();
+        super.onPause();
     }
 
     public void openSettings(View button) {
@@ -94,6 +141,14 @@ public final class AboutActivity extends Activity {
         if (request == PLACE && granted) {
             sendBroadcast(new Intent(MenoWidget.REFRESH).setClass(this, MenoWidget.class));
         }
+        if (request == PLACE_AGAIN && asked.length > 0) {
+            if (granted) {
+                wakeLocation();
+            } else if (silenced && !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)) {
+                go(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", getPackageName(), null)));
+            }
+        }
     }
 
     /** A language kept, the cards told, and this screen built again in it. */
@@ -134,6 +189,38 @@ public final class AboutActivity extends Activity {
             }
         } catch (IOException | SecurityException gone) {
             // Nothing written; the owner may try again.
+        }
+    }
+
+    /**
+     * The place asked for because the owner tapped the dash. When the phone
+     * no longer shows the question, its own page of permissions is opened;
+     * when the place is allowed but switched off for the whole phone, the
+     * switch is.
+     */
+    private void askPlaceAgain() {
+        if (Place.allowed(this)) {
+            wakeLocation();
+            return;
+        }
+        silenced = Keep.of(this).getBoolean(Keep.ASKED_PLACE, false)
+            && !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION);
+        Keep.of(this).edit().putBoolean(Keep.ASKED_PLACE, true).apply();
+        requestPermissions(new String[] {Manifest.permission.ACCESS_COARSE_LOCATION}, PLACE_AGAIN);
+    }
+
+    private void wakeLocation() {
+        LocationManager places = (LocationManager) getSystemService(LOCATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && places != null && !places.isLocationEnabled()) {
+            go(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+        }
+    }
+
+    private void go(Intent page) {
+        try {
+            startActivity(page);
+        } catch (ActivityNotFoundException none) {
+            // The phone has no such page; the owner finds the way alone.
         }
     }
 

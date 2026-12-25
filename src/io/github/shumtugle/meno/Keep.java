@@ -31,6 +31,10 @@ final class Keep {
     /** The earlier body's kind of sky, a resource number; read never, only swept away. */
     static final String SKY_OLD = "wxi";
 
+    /** The last place the phone told, to two decimal places; without it no weather is asked for. */
+    static final String LATITUDE = "latitude";
+    static final String LONGITUDE = "longitude";
+
     /** Whether each fresh weather is handed on to the watch too; off unless turned on. */
     static final String WATCH = "watch";
     /** When the watch was last told, what it was told in short, and a mark to know a repeat by. */
@@ -40,7 +44,7 @@ final class Keep {
     /** How many apps took the last weather by name; none means nothing on the phone listens. */
     static final String WATCH_TOLD = "watch_told";
 
-    /** Whether the owner has been asked, once, to let the weather know the place. */
+    /** Whether the owner has been asked to let the weather know the place. */
     static final String ASKED_PLACE = "asked_place";
     /** Whether the owner has been asked, once, to let the card hear headphones. */
     static final String ASKED_EARS = "asked_ears";

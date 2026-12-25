@@ -38,7 +38,8 @@ import java.util.Map;
  * Seven dials stand in one place, alike but for the colour of the second
  * hand; the one chosen is shown, the rest are gone. Every tap on the card
  * leads somewhere usual unless the owner gave that zone an app of their
- * own.
+ * own. While no place is known the weather is a dash, and a tap on it asks
+ * for the place.
  */
 final class Card {
 
@@ -81,6 +82,10 @@ final class Card {
     private static final int CALL_EARS = 4;
     private static final int CALL_ZONE = 16;
     private static final int CALL_REFRESH = 99;
+    private static final int CALL_PLACE = 98;
+
+    /** Said in place of the warmth while no place is known. */
+    private static final String NOWHERE = "\u2014";
 
     private Card() {
     }
@@ -188,11 +193,24 @@ final class Card {
         zone(context, card, keep, 3, R.id.battery);
         zone(context, card, keep, 4, R.id.weather_pill);
 
-        String sky = keep.getString(Keep.SKY_TEXT, null);
+        boolean placed = Place.known(context);
+        String sky = placed ? keep.getString(Keep.SKY_TEXT, null) : NOWHERE;
         if (sky != null) {
             card.setTextViewText(R.id.weather, sky);
         }
         scale(context, card, wide, tall, sky, ears);
+        if (!placed) {
+            PendingIntent ask = open(context, CALL_PLACE,
+                new Intent(context, AboutActivity.class).putExtra(AboutActivity.ASK_PLACE, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+            card.setViewVisibility(R.id.weather_icon, View.GONE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                card.setViewLayoutMargin(R.id.weather, RemoteViews.MARGIN_LEFT, 0f, TypedValue.COMPLEX_UNIT_DIP);
+            }
+            card.setOnClickPendingIntent(R.id.weather_pill, ask);
+            card.setOnClickPendingIntent(R.id.refresh, ask);
+            return card;
+        }
         int kind = keep.getInt(Keep.SKY_KIND, -1);
         if (kind >= 0 && kind < SKIES.length) {
             card.setImageViewResource(R.id.weather_icon, SKIES[kind]);
